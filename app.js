@@ -1,3 +1,10 @@
+// Font CSS starts as media=print so it does not hold up the first paint; switch it on once loaded.
+document.querySelectorAll("link[data-async]").forEach((l) => {
+  const on = () => (l.media = "all");
+  if (l.sheet) on();
+  else l.addEventListener("load", on);
+});
+
 const X_CLASS = "x";
 const CIRCLE_CLASS = "circle";
 const WINNING_COMBINATIONS = [
@@ -71,6 +78,8 @@ function endGame(winner) {
   scores[winner || "draw"]++;
   Object.entries(scoreEls).forEach(([k, el]) => (el.textContent = scores[k]));
   statusEl.textContent = text;
+  statusEl.dataset.turn = winner === CIRCLE_CLASS ? "o" : winner ? "x" : "";
+  winningMessageTextElement.dataset.turn = statusEl.dataset.turn;
   winningMessageTextElement.textContent = text;
   // short pause so the winning line stays visible before the result covers the board
   setTimeout(() => {
@@ -91,6 +100,7 @@ function setBoardHoverClass() {
   board.classList.remove(X_CLASS, CIRCLE_CLASS);
   board.classList.add(circleTurn ? CIRCLE_CLASS : X_CLASS);
   statusEl.textContent = circleTurn ? "O's turn" : "X's turn";
+  statusEl.dataset.turn = circleTurn ? "o" : "x";
 }
 
 function winningLine(currentClass) {
