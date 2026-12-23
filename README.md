@@ -10,4 +10,4 @@ Two-player Tic Tac Toe in the browser: turn indicator, win line and draw detecti
 HTML, CSS and plain JavaScript.
 
 ## Run locally
-Open `index.html` in a browser.
+Open `index.html` in a browser. Tests: `node --test` (no packages needed).
