@@ -32,7 +32,10 @@ const scores = { x: 0, circle: 0, draw: 0 };
 let circleTurn;
 let ended;
 
-restartButton.addEventListener("click", startGame);
+restartButton.addEventListener("click", () => {
+  startGame();
+  cellElements[0].focus(); // the focused button just disappeared; Tab would continue in the footer
+});
 document.getElementById("newBtn").addEventListener("click", startGame);
 cellElements.forEach((cell) => cell.addEventListener("click", handleClick));
 
